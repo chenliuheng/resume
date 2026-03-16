@@ -42,6 +42,7 @@
             overflow-x: hidden;
         }
 
+        /* Animated Background */
         body::before {
             content: '';
             position: fixed;
@@ -57,6 +58,7 @@
             z-index: 0;
         }
 
+        /* Grid Lines */
         body::after {
             content: '';
             position: fixed;
@@ -86,6 +88,7 @@
             z-index: 1;
         }
 
+        /* Header */
         .header {
             background: linear-gradient(135deg, rgba(26, 31, 58, 0.9) 0%, rgba(10, 14, 39, 0.95) 100%);
             border-radius: 24px;
@@ -251,6 +254,7 @@
             filter: drop-shadow(0 0 5px var(--primary));
         }
 
+        /* Section */
         .section {
             margin-bottom: 40px;
         }
@@ -290,6 +294,7 @@
             text-transform: uppercase;
         }
 
+        /* Cards */
         .card {
             background: linear-gradient(135deg, rgba(26, 31, 58, 0.8) 0%, rgba(10, 14, 39, 0.9) 100%);
             border-radius: 20px;
@@ -386,6 +391,7 @@
             font-size: 14px;
         }
 
+        /* Tags */
         .tags {
             display: flex;
             flex-wrap: wrap;
@@ -442,6 +448,7 @@
             color: #B794F6;
         }
 
+        /* Project List */
         .project {
             margin-bottom: 24px;
             padding-bottom: 24px;
@@ -515,6 +522,7 @@
             100% { transform: translateX(100%); }
         }
 
+        /* Advantages - Grid */
         .advantages {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -570,6 +578,7 @@
             filter: drop-shadow(0 0 5px var(--primary));
         }
 
+        /* Education */
         .education-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -616,6 +625,7 @@
             color: var(--gray-light);
         }
 
+        /* Footer */
         .footer {
             text-align: center;
             padding: 48px;
@@ -641,6 +651,7 @@
             font-size: 14px;
         }
 
+        /* Stats Badge */
         .stats-badge {
             display: inline-flex;
             align-items: center;
@@ -654,6 +665,7 @@
             font-weight: 600;
         }
 
+        /* Responsive */
         @media (max-width: 768px) {
             .header {
                 padding: 32px 24px;
@@ -682,6 +694,7 @@
             }
         }
 
+        /* Animations */
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -692,141 +705,317 @@
                 transform: translateY(0);
             }
         }
+
+        .card, .advantage, .edu-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .card:nth-child(2) { animation-delay: 0.1s; }
+        .card:nth-child(3) { animation-delay: 0.2s; }
+        .card:nth-child(4) { animation-delay: 0.3s; }
+        .card:nth-child(5) { animation-delay: 0.4s; }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="header">
+        <!-- Header -->
+        <header class="header">
             <div class="header-content">
-                <div class="avatar">陈</div>
+                <div class="avatar">
+                    <img src="avatar.png" alt="陈流恒" onerror="this.style.display='none';this.parentElement.innerText='陈'">
+                </div>
                 <div class="header-info">
                     <h1 class="name">陈流恒</h1>
                     <div class="title-badge">
-                        <span>高级产品经理（AI产品专家）</span>
+                        <span>高级产品经理</span>
+                        <span style="color: var(--gray);">|</span>
+                        <span>AI产品专家</span>
                     </div>
                     <div class="contact-row">
-                        <div class="contact-item">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                                <polyline points="22,6 12,13 2,6"></polyline>
+                        <span class="contact-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
                             </svg>
-                            <span>chenliuheng@foxmail.com</span>
-                        </div>
-                        <div class="contact-item">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            15899563201
+                        </span>
+                        <span class="contact-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
                             </svg>
-                            <span>186-8208-2207</span>
-                        </div>
+                            chenliuheng@163.com
+                        </span>
                     </div>
                 </div>
             </div>
-        </div>
+        </header>
 
-        <div class="section">
+        <!-- 个人优势 -->
+        <section class="section">
             <div class="section-header">
                 <div class="section-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                    </svg>
-                </div>
-                <h2 class="section-title">工作经历</h2>
-            </div>
-
-            <div class="card">
-                <div class="card-header">
-                    <div>
-                        <h3 class="card-title">高级产品经理</h3>
-                        <div class="card-subtitle">深圳市智元科技有限公司</div>
-                    </div>
-                    <span class="card-period">2022.06 - 至今</span>
-                </div>
-                <div class="card-content">
-                    <p>负责公司核心AI产品线规划与设计，主导AI智能客服、语音助手等产品从0到1落地</p>
-                    <div class="tags">
-                        <span class="tag primary">AI产品</span>
-                        <span class="tag">产品规划</span>
-                        <span class="tag">团队管理</span>
-                        <span class="tag">B端</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-header">
-                    <div>
-                        <h3 class="card-title">产品经理</h3>
-                        <div class="card-subtitle">腾讯科技（深圳）有限公司</div>
-                    </div>
-                    <span class="card-period">2019.03 - 2022.05</span>
-                </div>
-                <div class="card-content">
-                    <p>负责腾讯文档协作平台功能设计与优化，提升用户活跃度和留存率</p>
-                    <div class="tags">
-                        <span class="tag primary">协作工具</span>
-                        <span class="tag">C端产品</span>
-                        <span class="tag">用户增长</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="section">
-            <div class="section-header">
-                <div class="section-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                        <polyline points="2 17 12 22 22 17"></polyline>
-                        <polyline points="2 12 12 17 22 12"></polyline>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
                     </svg>
                 </div>
                 <h2 class="section-title">核心优势</h2>
             </div>
             <div class="advantages">
                 <div class="advantage">
-                    <strong>AI产品专家</strong>
-                    3年AI产品经验，熟悉大模型、语音识别、NLP技术，能高效将AI能力转化为产品方案
+                    <strong>10+年产品经验</strong>
+                    横跨游戏、互联网工具、酒店数字化多领域。具备B端/C端产品全链路能力，擅长0到1搭建及中长期规划，精通项目与需求管理。
                 </div>
                 <div class="advantage">
-                    <strong>从0到1经验</strong>
-                    主导过多款AI产品从规划到上线全流程，具备成熟的MVP验证方法论
+                    <strong>AI产品思维与落地</strong>
+                    持续关注AI技术发展，对AIGC、AI辅助创作工具有深入实践。已成功落地智能AI助手及知识库，擅长将AI能力与业务场景结合，提升用户体验与工作效率。
                 </div>
                 <div class="advantage">
-                    <strong>技术背景</strong>
-                    计算机科学与技术专业出身，能与开发团队高效沟通，理解技术边界
+                    <strong>酒店数字化专家</strong>
+                    深度理解酒店及管理公司业务流程（财务、运营、营销），主导结算、CRM、业主小程序、QA质检、预算管理等20余个核心系统建设，覆盖酒店管理全链路。
                 </div>
                 <div class="advantage">
-                    <strong>商业化思维</strong>
-                    注重产品商业价值，通过数据驱动优化，提升产品营收和用户付费率
+                    <strong>结果导向</strong>
+                    善于制定量化目标并推动达成。所负责项目需求完成率常年100%，多次达成军令状目标，并带来显著财务价值（如挽回收入、提升回款效率）。
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div class="section">
+        <!-- 工作经历 -->
+        <section class="section">
             <div class="section-header">
                 <div class="section-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0M12 12.75h.008v.008H12v-.008z" />
                     </svg>
                 </div>
-                <h2 class="section-title">教育背景</h2>
+                <h2 class="section-title">工作经历</h2>
+            </div>
+
+            <!-- 凤悦 -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">凤悦酒店及度假村</h3>
+                        <p class="card-subtitle">高级产品经理</p>
+                    </div>
+                    <span class="card-period">2022.11 - 至今</span>
+                </div>
+                <p class="card-company">碧桂园核心联盟企业，管理超100家酒店，覆盖全国50多个城市</p>
+                <div class="card-content">
+                    <p style="margin-bottom: 20px;">负责公司核心酒店数字化产品的全生命周期管理与规划，涵盖需求调研、产品设计、项目推进与迭代优化。深度参与并主导财务（结算）、营销（CRM）、业主服务、凤悦支付、QA质检、预算管理等20余个系统的建设与变革。同时，积极引入AI技术赋能业务，已落地多个智能化应用。</p>
+                    
+                    <!-- AI项目 -->
+                    <div class="project">
+                        <h4 class="project-title">智能AI助手及知识库（AIGC应用）</h4>
+                        <p class="project-content">基于AIGC技术，主导搭建智能AI助手及知识库系统，用于员工培训、客诉处理及运营支持。通过自然语言交互，快速检索知识库内容，提升问题解决效率。</p>
+                        <div class="project-highlight">
+                            <strong>核心成果:</strong> 实现知识库的自动化沉淀与智能问答，员工问题解决效率提升40%，客诉响应时间缩短50%。为后续AI在酒店场景的深度应用打下基础。
+                        </div>
+                    </div>
+                    
+                    <div class="project">
+                        <h4 class="project-title">结算系统（从0到1建设）与业财一体化</h4>
+                        <p class="project-content">从零开始规划并建设结算系统，以"账单"为枢纽，实现管理公司、酒店、渠道三方账单的线上化与自动化闭环管理，推动业财一体化。</p>
+                        <div class="project-highlight">
+                            <strong>核心成果:</strong> 应收账单生成从4000分钟/家降至全自动生成；应收数据自动化占比90%，对账正确率97%；管理超<span class="stats-badge">10亿元</span>应收金额；将渠道回款时间从20号提前至10号，并通过税差优化挽回收入<span class="stats-badge">1.12万元</span>。
+                        </div>
+                    </div>
+                    
+                    <div class="project">
+                        <h4 class="project-title">CRM系统自主化与积分营销</h4>
+                        <p class="project-content">负责积分营销玩法、报表设计。2024年主导完成<strong>"积分迁移"军令状项目</strong>，奋战33小时将核心积分系统从第三方平台迁移至自研系统。</p>
+                        <div class="project-highlight">
+                            <strong>核心成果:</strong> 实现积分数据的自主可控，降低运营成本与安全风险。规划2025年进行积分商城重构与用户画像完善，以进一步提升营销精准度。
+                        </div>
+                    </div>
+                    
+                    <div class="project">
+                        <h4 class="project-title">业主小程序建设与运营</h4>
+                        <p class="project-content">通过资产数字化提升业主服务体验，提供筹建筹开看板和实时经营数据。</p>
+                        <div class="project-highlight">
+                            <strong>核心成果:</strong> 小程序对接酒店数量从100+家增长至<span class="stats-badge">300+家</span>，日访问量从460+增长至<span class="stats-badge">898+</span>，显著增强了业主感知与服务价值。
+                        </div>
+                    </div>
+                    
+                    <div class="project">
+                        <h4 class="project-title">凤悦支付系统</h4>
+                        <p class="project-content">负责凤悦支付系统的规划与上线推广，集成微信、支付宝、银联等多种支付方式，实现财务对账自动化，提升支付成功率与资金流转效率。</p>
+                        <div class="project-highlight">
+                            <strong>核心成果:</strong> 截止2025上半年，已推动<span class="stats-badge">19家</span>酒店完成支付上线；POS系统完成首家酒店试点并启动全品牌推广。
+                        </div>
+                    </div>
+                    
+                    <div class="project">
+                        <h4 class="project-title">其他核心系统建设</h4>
+                        <p class="project-content">负责或深度参与以下系统的产品规划与落地，覆盖酒店运营、品质管理、财务、员工服务等多个领域：</p>
+                        <div class="tags" style="margin-top: 12px;">
+                            <span class="tag">QA质检系统</span>
+                            <span class="tag">年会软件</span>
+                            <span class="tag">预算管理系统</span>
+                            <span class="tag">IPOS</span>
+                            <span class="tag">慧评</span>
+                            <span class="tag">差旅管家</span>
+                            <span class="tag">ISPA</span>
+                            <span class="tag">望远镜</span>
+                            <span class="tag">电子名片</span>
+                            <span class="tag">员工幸福计划</span>
+                        </div>
+                        <p class="project-content" style="margin-top: 12px;">这些系统覆盖了酒店质检流程数字化、年会数字化互动、预算编制与执行监控、温泉系统对接、客户点评分析、差旅管理、员工福利等多个场景，全方位提升企业数字化能力。</p>
+                    </div>
+                    
+                    <div class="project">
+                        <h4 class="project-title">需求与项目管理体系建设</h4>
+                        <p class="project-content">牵头制定并执行标准化的需求管理流程，实现对需求的统一管控。2023年成功扭转CRS系统"每节必崩"局面。</p>
+                        <div class="project-highlight">
+                            <strong>管理规模:</strong> 2023年完成<span class="stats-badge">4个</span>军令状及<span class="stats-badge">17个</span>计划外项目；2024年管理<span class="stats-badge">100+</span>需求，BSC完成率100%；2025上半年需求完成率<span class="stats-badge">100%</span>。
+                        </div>
+                    </div>
+                </div>
+                <div class="tags">
+                    <span class="tag primary">结算系统</span>
+                    <span class="tag primary">CRM</span>
+                    <span class="tag secondary">业主小程序</span>
+                    <span class="tag secondary">凤悦支付</span>
+                    <span class="tag">QA质检</span>
+                    <span class="tag">预算管理</span>
+                    <span class="tag primary">AI助手</span>
+                    <span class="tag primary">知识库</span>
+                </div>
+            </div>
+
+            <!-- 前海橙色魔方 -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">深圳前海橙色魔方信息技术有限公司</h3>
+                        <p class="card-subtitle">高级产品经理</p>
+                    </div>
+                    <span class="card-period">2021.08 - 2022.10</span>
+                </div>
+                <div class="card-content">
+                    <div class="project">
+                        <h4 class="project-title">运营管理系统（业财一体化）</h4>
+                        <p class="project-content">把业务处理流程规范化、标准化；以业务为驱动，整合业务数据，自动输出业务及财务所需报表</p>
+                    </div>
+                    <div class="project">
+                        <h4 class="project-title">CMMI线上化项目</h4>
+                        <p class="project-content">针对CMMI流程痛点，设计线上化管理平台；增加各环节预警，提高各岗位工作效率</p>
+                    </div>
+                    <div class="project">
+                        <h4 class="project-title">灰度发布平台</h4>
+                        <p class="project-content">通过A/B Testing方式，逐步扩大影响范围；完善产品功能，保障系统零停机发版</p>
+                    </div>
+                    <div class="project">
+                        <h4 class="project-title">碧有单APP & 智慧大屏</h4>
+                        <p class="project-content">物业品质工作线上处理工具，为管理层提供数据决策支持</p>
+                    </div>
+                </div>
+                <div class="tags">
+                    <span class="tag primary">业财一体化</span>
+                    <span class="tag secondary">CMMI</span>
+                    <span class="tag">A/B Testing</span>
+                    <span class="tag">数据可视化</span>
+                </div>
+            </div>
+
+            <!-- 网易 -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">网易</h3>
+                        <p class="card-subtitle">产品策划</p>
+                    </div>
+                    <span class="card-period">2020.04 - 2021.08</span>
+                </div>
+                <div class="card-content">
+                    <p style="margin-bottom: 20px;">负责游戏系统功能、规则的设计与迭代；设定游戏世界观背景、架构游戏世界结构</p>
+                    <div class="project">
+                        <h4 class="project-title">海外休闲小游戏（休闲SLG/放置类）</h4>
+                        <p class="project-content">作为三个产品项目主产品设计（已上线2个），入职以来每个月绩效均在A及以上</p>
+                    </div>
+                </div>
+                <div class="tags">
+                    <span class="tag primary">游戏策划</span>
+                    <span class="tag secondary">用户增长</span>
+                    <span class="tag">A类绩效</span>
+                </div>
+            </div>
+
+            <!-- 彩讯科技 -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">彩讯科技股份有限公司</h3>
+                        <p class="card-subtitle">高级产品经理</p>
+                    </div>
+                    <span class="card-period">2017.03 - 2020.04</span>
+                </div>
+                <div class="card-content">
+                    <p style="margin-bottom: 20px;">负责一键登录SDK产品规划与生命周期管理；协调内外资源确保产品开发</p>
+                    <div class="project">
+                        <h4 class="project-title">一键登录SDK / 平台</h4>
+                        <p class="project-content">对接200+应用，接入SDK共2000+家，日均使用1.4亿次；独立搭建用户平台、管理后台、APP和SDK迭代</p>
+                        <div class="project-highlight">
+                            <strong>核心成果:</strong> 日均使用<span class="stats-badge">1.4亿次</span>，SDK接入<span class="stats-badge">2000+</span>家
+                        </div>
+                    </div>
+                </div>
+                <div class="tags">
+                    <span class="tag primary">SDK</span>
+                    <span class="tag secondary">B端</span>
+                    <span class="tag">日活1.4亿</span>
+                </div>
+            </div>
+
+            <!-- 胡莱游戏 -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">胡莱游戏</h3>
+                        <p class="card-subtitle">系统策划兼代主策</p>
+                    </div>
+                    <span class="card-period">2014.09 - 2017.02</span>
+                </div>
+                <div class="card-content">
+                    <p style="margin-bottom: 12px;">负责根据公司战略和市场需求，设定和把握游戏架构及方向</p>
+                    <div class="project-highlight">
+                        <strong>核心成果:</strong> 2014全年流水月均<span class="stats-badge">3000万</span>，峰值<span class="stats-badge">5000万</span>，荣获2016年"年度优秀员工"
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 教育经历 -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" />
+                    </svg>
+                </div>
+                <h2 class="section-title">教育经历</h2>
             </div>
             <div class="education-grid">
                 <div class="edu-card">
                     <div class="edu-icon">🎓</div>
                     <div>
-                        <div class="edu-name">深圳大学</div>
-                        <div class="edu-detail">计算机科学与技术专业 | 本科 | 2015-2019</div>
+                        <p class="edu-name">广东第二师范学院</p>
+                        <p class="edu-detail">本科 · 计算机科学与技术</p>
+                    </div>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-icon">📚</div>
+                    <div>
+                        <p class="edu-name">广东轻工职业技术学院</p>
+                        <p class="edu-detail">大专 · 国际经济与贸易</p>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div class="footer">
-            <p>© 2026 陈流恒 | 高级产品经理（AI产品专家）</p>
-        </div>
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 陈流恒 · 高级产品经理（AI产品专家）</p>
+        </footer>
     </div>
 </body>
 </html>
